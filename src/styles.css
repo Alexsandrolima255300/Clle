@@ -212,3 +212,19 @@ h1,h2,h3,.wordmark,.product-name,.drawer-head h2,.modal-copy h2{
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+
+/* CLLE — renderização vetorial transparente com movimento sutil */
+.phone-render{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 18px 20px rgba(16,24,40,.13))}
+.hero-phone-render{width:min(78%,900px);height:100%;animation:clle-phone-float 6s ease-in-out infinite}
+.offer-phone-render{width:72%;height:100%;animation:clle-phone-float 7s ease-in-out infinite reverse}
+.product-image .phone-render{width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.product-card:hover .product-image .phone-render{transform:translateY(-7px) scale(1.035)}
+.modal-image .phone-render{width:100%;height:320px}
+.cart-item>.phone-render{width:92px;height:100px;flex:0 0 92px;object-fit:contain;background:var(--color-studio-mist);border-radius:20px}
+.phone-front,.phone-back{transform-box:fill-box;transform-origin:center;animation:clle-phone-tilt 8s ease-in-out infinite}
+.phone-back{animation-delay:-2.5s}
+@keyframes clle-phone-float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-13px) rotate(1deg)}}
+@keyframes clle-phone-tilt{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@media(max-width:700px){.hero-phone-render{width:100%;height:100%}.modal-image .phone-render{height:190px}}
+@media(prefers-reduced-motion:reduce){.phone-render,.phone-front,.phone-back{animation:none!important}}
