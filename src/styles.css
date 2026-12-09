@@ -353,3 +353,15 @@ body{background:var(--color-studio-mist)}
   .store .product-bottom{flex-direction:column;align-items:flex-start;gap:10px}
   .help-card{padding:26px 22px}
 }
+
+/* CLLE — fotos/renders PNG transparentes */
+.phone-render{object-fit:contain;mix-blend-mode:normal;filter:drop-shadow(0 16px 18px rgba(0,0,0,.14))}
+.novidade-media .phone-render{height:100%;width:auto;max-width:78%}
+.store .product-image .phone-render{height:100%;width:auto;max-width:72%;margin:0 auto}
+.modal-image .phone-render{height:340px;width:auto;max-width:80%}
+.cart-item>.phone-render{width:92px;height:100px;object-fit:contain;background:transparent}
+.novidade-media{overflow:hidden}
+.novidade-media .phone-render{height:280px;width:auto;max-width:72%}
+.store .product-image{overflow:hidden}
+.store .product-image .phone-render{height:205px;width:auto;max-width:70%}
+@media(max-width:700px){.novidade-media .phone-render{height:230px}.store .product-image .phone-render{height:140px}}

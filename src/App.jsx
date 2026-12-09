@@ -1,17 +1,18 @@
 import { useMemo, useRef, useState } from 'react'
+import { proTitanium, proNatural, proBlack, blue, ultramarine, black, midnight } from './productImages.js'
 import { Search, ShoppingBag, Menu, X, ArrowUpRight, ChevronRight, ChevronLeft, Smartphone, Sparkles, Crown, History, LayoutGrid, Plus, Minus, Check, Truck, ShieldCheck, RotateCcw, MessageCircle, Scale, CreditCard, Headphones, Cable, BatteryCharging, Shield } from 'lucide-react'
 
 const products = [
-  { id: 1, name: 'iPhone 17 Pro Max', category: 'iPhone', price: 0, old: null, tag: 'Linha Pro', group: 'pro', color: 'Titânio', variant: 'pro', description: 'Modelo demonstrativo. Consulte disponibilidade e preço.' },
-  { id: 2, name: 'iPhone 17 Pro', category: 'iPhone', price: 0, old: null, tag: 'Linha Pro', group: 'pro', color: 'Titânio', variant: 'pro', description: 'Modelo demonstrativo. Consulte disponibilidade e preço.' },
-  { id: 3, name: 'iPhone 17', category: 'iPhone', price: 0, old: null, tag: 'Nova geração', group: 'novo', color: 'Azul', variant: 'standard', description: 'Modelo demonstrativo. Consulte disponibilidade e preço.' },
-  { id: 4, name: 'iPhone 16 Pro Max', category: 'iPhone', price: 0, old: null, tag: 'Linha Pro', group: 'pro', color: 'Titânio', variant: 'pro', description: 'Modelo demonstrativo. Consulte disponibilidade e preço.' },
-  { id: 5, name: 'iPhone 16 Pro', category: 'iPhone', price: 0, old: null, tag: 'Linha Pro', group: 'pro', color: 'Titânio', variant: 'pro', description: 'Modelo demonstrativo. Consulte disponibilidade e preço.' },
-  { id: 6, name: 'iPhone 16', category: 'iPhone', price: 0, old: null, tag: 'Escolha versátil', group: 'novo', color: 'Ultramarino', variant: 'standard', description: 'Modelo demonstrativo. Consulte disponibilidade e preço.' },
-  { id: 7, name: 'iPhone 15 Pro Max', category: 'iPhone', price: 0, old: null, tag: 'Linha Pro', group: 'pro', color: 'Titânio', variant: 'pro', description: 'Modelo demonstrativo. Consulte disponibilidade e preço.' },
-  { id: 8, name: 'iPhone 15', category: 'iPhone', price: 0, old: null, tag: 'Clássico', group: 'classico', color: 'Preto', variant: 'standard', description: 'Modelo demonstrativo. Consulte disponibilidade e preço.' },
-  { id: 9, name: 'iPhone 14', category: 'iPhone', price: 0, old: null, tag: 'Clássico', group: 'classico', color: 'Meia-noite', variant: 'standard', description: 'Modelo demonstrativo. Consulte disponibilidade e preço.' },
-  { id: 10, name: 'iPhone 13', category: 'iPhone', price: 0, old: null, tag: 'Clássico', group: 'classico', color: 'Meia-noite', variant: 'standard', description: 'Modelo demonstrativo. Consulte disponibilidade e preço.' }
+  { id: 1, name: 'iPhone 17 Pro Max', category: 'iPhone', price: 0, old: null, tag: 'Linha Pro', group: 'pro', color: 'Titânio', variant: 'pro', image: proTitanium, description: 'Modelo demonstrativo. Consulte disponibilidade e preço.' },
+  { id: 2, name: 'iPhone 17 Pro', category: 'iPhone', price: 0, old: null, tag: 'Linha Pro', group: 'pro', color: 'Titânio', variant: 'pro', image: proNatural, description: 'Modelo demonstrativo. Consulte disponibilidade e preço.' },
+  { id: 3, name: 'iPhone 17', category: 'iPhone', price: 0, old: null, tag: 'Nova geração', group: 'novo', color: 'Azul', variant: 'standard', image: blue, description: 'Modelo demonstrativo. Consulte disponibilidade e preço.' },
+  { id: 4, name: 'iPhone 16 Pro Max', category: 'iPhone', price: 0, old: null, tag: 'Linha Pro', group: 'pro', color: 'Titânio', variant: 'pro', image: proNatural, description: 'Modelo demonstrativo. Consulte disponibilidade e preço.' },
+  { id: 5, name: 'iPhone 16 Pro', category: 'iPhone', price: 0, old: null, tag: 'Linha Pro', group: 'pro', color: 'Titânio', variant: 'pro', image: proBlack, description: 'Modelo demonstrativo. Consulte disponibilidade e preço.' },
+  { id: 6, name: 'iPhone 16', category: 'iPhone', price: 0, old: null, tag: 'Escolha versátil', group: 'novo', color: 'Ultramarino', variant: 'standard', image: ultramarine, description: 'Modelo demonstrativo. Consulte disponibilidade e preço.' },
+  { id: 7, name: 'iPhone 15 Pro Max', category: 'iPhone', price: 0, old: null, tag: 'Linha Pro', group: 'pro', color: 'Titânio', variant: 'pro', image: proTitanium, description: 'Modelo demonstrativo. Consulte disponibilidade e preço.' },
+  { id: 8, name: 'iPhone 15', category: 'iPhone', price: 0, old: null, tag: 'Clássico', group: 'classico', color: 'Preto', variant: 'standard', image: black, description: 'Modelo demonstrativo. Consulte disponibilidade e preço.' },
+  { id: 9, name: 'iPhone 14', category: 'iPhone', price: 0, old: null, tag: 'Clássico', group: 'classico', color: 'Meia-noite', variant: 'standard', image: midnight, description: 'Modelo demonstrativo. Consulte disponibilidade e preço.' },
+  { id: 10, name: 'iPhone 13', category: 'iPhone', price: 0, old: null, tag: 'Clássico', group: 'classico', color: 'Meia-noite', variant: 'standard', image: black, description: 'Modelo demonstrativo. Consulte disponibilidade e preço.' }
 ]
 const strip = [
   { id: 'todos', name: 'Todos', icon: LayoutGrid },
@@ -22,30 +23,9 @@ const strip = [
 ]
 const money = value => value > 0 ? value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }) : 'Consulte'
 
-function PhoneRender({ variant = 'standard', className = '' }) {
-  const pro = variant === 'pro'
-  return <svg className={`phone-render ${className}`} viewBox="0 0 520 390" role="img" aria-label="Renderização ilustrativa de iPhone">
-    <defs>
-      <linearGradient id="phone-metal" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#f7f7f8"/><stop offset=".35" stopColor="#8b8d94"/><stop offset=".62" stopColor="#25272d"/><stop offset="1" stopColor="#d8d9dc"/></linearGradient>
-      <linearGradient id="phone-screen" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#0b1020"/><stop offset=".48" stopColor="#526a9a"/><stop offset="1" stopColor="#b4c7ef"/></linearGradient>
-      <linearGradient id="phone-back" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#343943"/><stop offset=".55" stopColor="#11151d"/><stop offset="1" stopColor="#687080"/></linearGradient>
-    </defs>
-    <g transform="translate(105 24) rotate(-13 120 165)">
-      <rect x="16" y="8" width="220" height="350" rx="35" fill="url(#phone-metal)"/>
-      <rect x="21" y="13" width="210" height="340" rx="31" fill="url(#phone-back)" stroke="#aeb2bc" strokeWidth="1.5"/>
-      <rect x="35" y="27" width={pro ? 112 : 72} height={pro ? 112 : 72} rx="23" fill="#252a34" stroke="#858b98" strokeWidth="2"/>
-      {(pro ? [[64,57],[116,57],[64,109]] : [[70,62],[105,98]]).map(([cx,cy],i)=><g key={i}><circle cx={cx} cy={cy} r="20" fill="#080b11" stroke="#aab2c0" strokeWidth="4"/><circle cx={cx} cy={cy} r="12" fill="#18283e"/><circle cx={cx-4} cy={cy-5} r="4" fill="#7898c8" opacity=".8"/></g>)}
-      <circle cx="137" cy="112" r="7" fill="#e8eaf0"/>
-    </g>
-    <g transform="translate(222 18) rotate(9 105 175)">
-      <rect x="0" y="0" width="212" height="365" rx="37" fill="url(#phone-metal)"/>
-      <rect x="5" y="5" width="202" height="355" rx="33" fill="#090b10"/>
-      <rect x="11" y="11" width="190" height="343" rx="29" fill="url(#phone-screen)"/>
-      <path d="M11 215c52-74 100-87 190-28v167H11Z" fill="#b9c9ed" opacity=".78"/>
-      <path d="M11 255c60-69 112-70 190-26v125H11Z" fill="#354e80" opacity=".86"/>
-      <rect x="76" y="17" width="60" height="17" rx="9" fill="#050609"/>
-    </g>
-  </svg>
+function PhoneRender({ product, variant = 'standard', className = '' }) {
+  const src = product?.image || (variant === 'pro' ? proTitanium : blue)
+  return <img className={`phone-render ${className}`} src={src} alt={product ? 'Foto ilustrativa do ' + product.name : 'Foto ilustrativa de smartphone'} loading="lazy"/>
 }
 
 function SectionHead({ title, accent, linkText, href }) {
@@ -143,7 +123,7 @@ function App() {
               <span className="launch-label">{product.tag}</span>
               <h3>{product.name}</h3>
               <p>Consulte disponibilidade e condições com a CLLE.</p>
-              <button className="novidade-media" onClick={() => setSelected(product)} aria-label={'Ver ' + product.name}><PhoneRender variant={product.variant}/></button>
+              <button className="novidade-media" onClick={() => setSelected(product)} aria-label={'Ver ' + product.name}><PhoneRender product={product}/></button>
               <div className="novidade-foot"><strong>{money(product.price)}</strong><button className="pill-blue" onClick={() => addToCart(product)}>Comprar</button></div>
             </article>)}
           </div>
@@ -185,7 +165,7 @@ function App() {
           <div className="catalog-tools"><span>{visible.length} modelos</span><select value={sort} onChange={e => setSort(e.target.value)} aria-label="Ordenar produtos"><option value="featured">Em destaque</option><option value="new">Mais recentes</option><option value="name">Nome</option></select></div>
         </div>
         {visible.length ? <div className="product-grid">{visible.map(product => <article className="product-card" key={product.id}>
-          <button className="product-image" onClick={() => setSelected(product)} aria-label={'Ver ' + product.name}><PhoneRender variant={product.variant}/></button>
+          <button className="product-image" onClick={() => setSelected(product)} aria-label={'Ver ' + product.name}><PhoneRender product={product}/></button>
           <span className="launch-label">{product.tag}</span>
           <button className="product-name" onClick={() => setSelected(product)}>{product.name}</button>
           <span className="product-category">{product.category} · {product.color}</span>
@@ -214,7 +194,7 @@ function App() {
     </main>
 
     <footer className="footer">
-      <p className="footer-note">Catálogo demonstrativo da CLLE. Preços e disponibilidade devem ser consultados com a equipe. As imagens são renderizações ilustrativas.</p>
+      <p className="footer-note">Catálogo demonstrativo da CLLE. Preços e disponibilidade devem ser consultados com a equipe. As imagens são renders ilustrativos sem marca.</p>
       <div className="footer-cols">
         <div><strong>Comprar</strong><a href="#novidades">Novidades</a><a href="#catalogo">iPhone</a><a href="#acessorios">Acessórios</a></div>
         <div><strong>Ajuda</strong><a href="#ajuda">Ajuda para comprar</a><a href="#sobre">Sobre a CLLE</a></div>
@@ -223,9 +203,9 @@ function App() {
       <div className="footer-bottom"><span>© 2026 CLLE. Todos os direitos reservados.</span><span>Feito para escolher melhor.</span></div>
     </footer>
 
-    {cartOpen && <div className="overlay" onMouseDown={e => e.target === e.currentTarget && setCartOpen(false)}><aside className="cart-drawer"><div className="drawer-head"><div><span className="eyebrow">SUA SELEÇÃO</span><h2>Sacola <span>({count})</span></h2></div><button className="icon-button" onClick={() => setCartOpen(false)} aria-label="Fechar sacola"><X/></button></div>{cart.length ? <><div className="cart-items">{cart.map(item => <div className="cart-item" key={item.id}><PhoneRender variant={item.variant}/><div className="cart-item-info"><strong>{item.name}</strong><span>{money(item.price)}</span><div className="quantity"><button onClick={() => changeQty(item.id,-1)} aria-label="Diminuir"><Minus size={13}/></button><span>{item.qty}</span><button onClick={() => changeQty(item.id,1)} aria-label="Aumentar"><Plus size={13}/></button></div></div></div>)}</div><div className="cart-total"><div><span>Subtotal</span><strong>{money(total)}</strong></div><small>Condições consultadas com a equipe CLLE.</small><button className="button-primary checkout" onClick={() => setNotice('Entre em contato com a CLLE para concluir sua compra.')}>Consultar com a CLLE <ArrowUpRight size={16}/></button></div></> : <div className="cart-empty"><ShoppingBag size={34}/><h3>Sua sacola está vazia.</h3><p>Encontre algo que combine com você.</p><button className="button-primary" onClick={() => setCartOpen(false)}>Explorar produtos</button></div>}</aside></div>}
+    {cartOpen && <div className="overlay" onMouseDown={e => e.target === e.currentTarget && setCartOpen(false)}><aside className="cart-drawer"><div className="drawer-head"><div><span className="eyebrow">SUA SELEÇÃO</span><h2>Sacola <span>({count})</span></h2></div><button className="icon-button" onClick={() => setCartOpen(false)} aria-label="Fechar sacola"><X/></button></div>{cart.length ? <><div className="cart-items">{cart.map(item => <div className="cart-item" key={item.id}><PhoneRender product={item}/><div className="cart-item-info"><strong>{item.name}</strong><span>{money(item.price)}</span><div className="quantity"><button onClick={() => changeQty(item.id,-1)} aria-label="Diminuir"><Minus size={13}/></button><span>{item.qty}</span><button onClick={() => changeQty(item.id,1)} aria-label="Aumentar"><Plus size={13}/></button></div></div></div>)}</div><div className="cart-total"><div><span>Subtotal</span><strong>{money(total)}</strong></div><small>Condições consultadas com a equipe CLLE.</small><button className="button-primary checkout" onClick={() => setNotice('Entre em contato com a CLLE para concluir sua compra.')}>Consultar com a CLLE <ArrowUpRight size={16}/></button></div></> : <div className="cart-empty"><ShoppingBag size={34}/><h3>Sua sacola está vazia.</h3><p>Encontre algo que combine com você.</p><button className="button-primary" onClick={() => setCartOpen(false)}>Explorar produtos</button></div>}</aside></div>}
 
-    {selected && <div className="overlay modal-overlay" onMouseDown={e => e.target === e.currentTarget && setSelected(null)}><div className="product-modal"><button className="modal-close icon-button" onClick={() => setSelected(null)} aria-label="Fechar"><X/></button><div className="modal-image"><PhoneRender variant={selected.variant}/></div><div className="modal-copy"><span className="launch-label">{selected.tag}</span><h2>{selected.name}</h2><p>{selected.description}</p><span className="modal-color">Cor: {selected.color}</span><div className="modal-price">{money(selected.price)}</div><small>Consulte disponibilidade e condições com a equipe CLLE.</small><button className="button-primary modal-add" onClick={() => addToCart(selected)}>Adicionar à sacola <ShoppingBag size={16}/></button></div></div></div>}
+    {selected && <div className="overlay modal-overlay" onMouseDown={e => e.target === e.currentTarget && setSelected(null)}><div className="product-modal"><button className="modal-close icon-button" onClick={() => setSelected(null)} aria-label="Fechar"><X/></button><div className="modal-image"><PhoneRender product={selected}/></div><div className="modal-copy"><span className="launch-label">{selected.tag}</span><h2>{selected.name}</h2><p>{selected.description}</p><span className="modal-color">Cor: {selected.color}</span><div className="modal-price">{money(selected.price)}</div><small>Consulte disponibilidade e condições com a equipe CLLE.</small><button className="button-primary modal-add" onClick={() => addToCart(selected)}>Adicionar à sacola <ShoppingBag size={16}/></button></div></div></div>}
     {notice && <div className="toast"><Check size={16}/>{notice}</div>}
   </div>
 }
