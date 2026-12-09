@@ -78,7 +78,6 @@ function App() {
   }
 
   return <div className="app">
-    <div className="announcement">Especialistas em iPhone. <a href="#catalogo">Conheça os modelos <ArrowUpRight size={12}/></a></div>
     <header className="header">
       <a className="wordmark" href="#" aria-label="CLLE início">clle<span>.</span></a>
       <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
@@ -93,21 +92,28 @@ function App() {
         <button className="icon-button mobile-menu" aria-label="Menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
       </div>
     </header>
+    <div className="local-nav">
+      <a className="local-nav-title" href="#">iPhone</a>
+      <div className="local-nav-actions">
+        <a className="pill-outline" href="#catalogo">Explorar</a>
+        <a className="pill-blue" href="#catalogo">Comprar</a>
+      </div>
+    </div>
 
     <main>
       <section className="hero">
         <div className="hero-copy">
-          <span className="eyebrow"><span className="eyebrow-dot"/> CURADORIA CLLE · 2026</span>
-          <h1>O próximo nível<br/>da sua <em>conexão.</em></h1>
+          <span className="product-kicker">iPhone</span>
+          <h1>O próximo nível<br/>da sua conexão.</h1>
           <p>Uma curadoria dedicada aos celulares iPhone. Escolha seu modelo e fale com a CLLE para consultar disponibilidade.</p>
-          <div className="hero-actions"><a className="button-primary" href="#catalogo">Explorar produtos <ArrowUpRight size={16}/></a><a className="text-link" href="#categorias">Conhecer categorias <ChevronRight size={16}/></a></div>
-          <div className="hero-proof"><div className="proof-avatars"><span>J</span><span>M</span><span>A</span></div><span>Uma seleção que acompanha você.</span></div>
+          <div className="hero-actions"><a className="button-primary" href="#catalogo">Comprar</a><a className="text-link" href="#categorias">Saiba mais <ChevronRight size={14}/></a></div>
         </div>
         <div className="hero-visual">
-          <div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/>
           <PhoneRender variant="pro" className="hero-phone-render"/>
-          <div className="hero-float"><span className="float-label">DESTAQUE DA SEMANA</span><strong>Design que impressiona.</strong><span>Descubra a seleção CLLE <ArrowUpRight size={13}/></span></div>
-          <span className="hero-index">01 / 04</span>
+          <div className="pricing-callout">
+            <div><strong>iPhone 17 Pro Max</strong><span>Consulte disponibilidade e preço.</span></div>
+            <button className="pill-blue" onClick={() => setSelected(products[0])}>Ver modelo</button>
+          </div>
         </div>
       </section>
 
@@ -117,26 +123,30 @@ function App() {
         <div><RotateCcw/><span><strong>Fale com a equipe</strong><small>Tire suas dúvidas</small></span></div>
       </section>
 
+      <nav className="anchor-nav" aria-label="Nesta página">
+        <a href="#categorias">Destaques</a><a href="#catalogo">Modelos</a><a href="#ofertas">Ofertas</a><a href="#sobre">Curadoria</a>
+      </nav>
+
       <section className="category-section" id="categorias">
-        <div className="section-heading"><div><span className="eyebrow">EXPLORE POR UNIVERSO</span><h2>O que você procura?</h2></div><p>Encontre o iPhone ideal para você.</p></div>
+        <div className="section-heading"><div><span className="launch-label">Novo</span><h2>O que você procura?</h2></div><a className="text-link" href="#catalogo">Ver todos os modelos <ChevronRight size={14}/></a></div>
         <div className="category-list">{categories.slice(1).map(({name, icon: Icon}) => <button key={name} className={category === name ? 'category-item active' : 'category-item'} onClick={() => {setCategory(name); document.getElementById('catalogo')?.scrollIntoView({behavior:'smooth'})}}><span><Icon size={25}/></span><strong>{name}</strong><ArrowUpRight size={15}/></button>)}</div>
       </section>
 
       <section className="catalog-section" id="catalogo">
-        <div className="section-heading catalog-heading"><div><span className="eyebrow">A SELEÇÃO CLLE</span><h2>Encontre seu próximo iPhone.</h2></div><div className="catalog-tools"><span>{visible.length} produtos</span><select value={sort} onChange={e => setSort(e.target.value)} aria-label="Ordenar produtos"><option value="featured">Em destaque</option><option value="low">Menor preço</option><option value="high">Maior preço</option></select></div></div>
+        <div className="section-heading catalog-heading"><div><span className="launch-label">A seleção CLLE</span><h2>Encontre seu próximo iPhone.</h2></div><div className="catalog-tools"><span>{visible.length} produtos</span><select value={sort} onChange={e => setSort(e.target.value)} aria-label="Ordenar produtos"><option value="featured">Em destaque</option><option value="low">Menor preço</option><option value="high">Maior preço</option></select></div></div>
         <div className="filter-row">{categories.map(({name}) => <button key={name} className={category === name ? 'filter-chip selected' : 'filter-chip'} onClick={() => setCategory(name)}>{name}</button>)}</div>
         {visible.length ? <div className="product-grid">{visible.map(product => <article className="product-card" key={product.id}>
           <button className="product-image" onClick={() => setSelected(product)} aria-label={'Ver '+product.name}><PhoneRender variant={product.variant}/><span className="product-tag">{product.tag}</span><span className="quick-view">Ver detalhes <ArrowUpRight size={14}/></span></button>
-          <div className="product-info"><span className="product-category">{product.category} · {product.color}</span><button className="product-name" onClick={() => setSelected(product)}>{product.name}</button><div className="price-line"><strong>{money(product.price)}</strong>{product.old && <del>{money(product.old)}</del>}</div><div className="product-bottom"><span>consulte condições</span><button onClick={() => addToCart(product)} aria-label={'Adicionar '+product.name+' à sacola'}><Plus size={17}/></button></div></div>
+          <div className="product-info"><span className="product-category">{product.category} · {product.color}</span><button className="product-name" onClick={() => setSelected(product)}>{product.name}</button><div className="price-line"><strong>{money(product.price)}</strong>{product.old && <del>{money(product.old)}</del>}</div><div className="product-bottom"><span>consulte condições</span><button className="pill-blue" onClick={() => addToCart(product)} aria-label={'Adicionar '+product.name+' à sacola'}>Comprar</button></div></div>
         </article>)}</div> : <div className="empty-state"><Search size={28}/><h3>Nenhum produto encontrado</h3><p>Tente outro termo ou escolha uma categoria diferente.</p><button className="text-link" onClick={() => {setQuery('');setCategory('Todos')}}>Limpar busca</button></div>}
       </section>
 
       <section className="offer-section" id="ofertas">
-        <div className="offer-copy"><span className="eyebrow">SUA PRÓXIMA ESCOLHA</span><h2>Seu próximo iPhone.<br/><em>Uma escolha melhor.</em></h2><p>Consulte os modelos disponíveis e encontre o iPhone que combina com você.</p><a className="button-primary" href="#catalogo" onClick={() => setSort('low')}>Ver ofertas <ArrowUpRight size={16}/></a></div>
-        <div className="offer-art"><div className="offer-circle"/><PhoneRender variant="pro" className="offer-phone-render"/><span className="offer-sticker">ESCOLHAS<br/>DA CLLE</span></div>
+        <div className="offer-copy"><span className="launch-label">Sua próxima escolha</span><h2>Seu próximo iPhone.<br/>Uma escolha melhor.</h2><p>Consulte os modelos disponíveis e encontre o iPhone que combina com você.</p><a className="button-primary" href="#catalogo" onClick={() => setSort('low')}>Ver ofertas</a></div>
+        <div className="offer-art"><PhoneRender variant="pro" className="offer-phone-render"/></div>
       </section>
 
-      <section className="editorial" id="sobre"><span className="eyebrow">MENOS EXCESSO. MAIS CRITÉRIO.</span><h2>Só iPhone.<br/><em>Escolha com confiança.</em></h2><p>A CLLE é dedicada a celulares Apple. Consulte disponibilidade, cores e condições diretamente com nossa equipe.</p><a href="#catalogo" className="text-link">Conheça nossa seleção <ArrowUpRight size={16}/></a></section>
+      <section className="editorial" id="sobre"><span className="launch-label">Menos excesso. Mais critério.</span><h2>Só iPhone.<br/>Escolha com confiança.</h2><p>A CLLE é dedicada a celulares Apple. Consulte disponibilidade, cores e condições diretamente com nossa equipe.</p><a href="#catalogo" className="text-link">Conheça nossa seleção <ArrowUpRight size={16}/></a></section>
     </main>
 
     <footer className="footer"><div className="footer-top"><a className="wordmark" href="#">clle<span>.</span></a><p>Tecnologia que acompanha<br/>o seu próximo passo.</p><a href="#catalogo" className="back-top">Voltar ao topo ↑</a></div><div className="footer-bottom"><span>© 2026 CLLE. Todos os direitos reservados.</span><span>Catálogo demonstrativo. Consulte disponibilidade e valores.</span><span>Feito para escolher melhor.</span></div></footer>
