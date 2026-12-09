@@ -365,3 +365,15 @@ body{background:var(--color-studio-mist)}
 .store .product-image{overflow:hidden}
 .store .product-image .phone-render{height:205px;width:auto;max-width:70%}
 @media(max-width:700px){.novidade-media .phone-render{height:230px}.store .product-image .phone-render{height:140px}}
+
+/* Responsivo celular e PC */
+html,body{overflow-x:hidden;max-width:100%}
+img{max-width:100%}
+@media(max-width:1000px){.nav{gap:16px;margin-left:12px}.search-box{width:130px}}
+@media(max-width:700px){
+ .store-section-head{flex-wrap:wrap;gap:8px}
+ .toast{white-space:normal;max-width:92vw;text-align:center}
+ .pricing-callout{white-space:normal;max-width:92vw;flex-wrap:wrap;justify-content:center}
+ .modal-image .phone-render,.modal-image img{height:190px!important}
+ .search-box:focus-within{width:min(160px,44vw)}
+}
